@@ -1,0 +1,363 @@
+He
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Fortunate · rainbow love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            background: linear-gradient(145deg, #f9e3e3 0%, #ffe9f4 40%, #f0e6ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: bgGlow 12s infinite alternate;
+        }
+
+        @keyframes bgGlow {
+            0% { background: #ffe6f0; }
+            25% { background: #fff2d9; }
+            50% { background: #e0f7fa; }
+            75% { background: #f3e5f5; }
+            100% { background: #ffebee; }
+        }
+
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 56px;
+            padding: 40px 30px;
+            box-shadow: 0 40px 70px rgba(255, 90, 150, 0.25),
+                        0 0 0 2px rgba(255, 220, 240, 0.6) inset,
+                        0 0 40px rgba(255, 140, 200, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff4d6d, #ffb347, #ffe135, #6b8cff, #c77dff, #ff8cbb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 5px 10px rgba(255, 150, 200, 0.5));
+            animation: rainbowShift 8s infinite linear;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .subhead {
+            font-size: 1.7rem;
+            font-weight: 400;
+            background: linear-gradient(120deg, #ec407a, #f57c00, #fbc02d, #388e3c, #5e35b1, #d81b60);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px #ffb3d9;
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 30px;
+        }
+
+        .photo-frame {
+            flex: 0 1 180px;
+            background: rgba(255, 230, 255, 0.6);
+            border-radius: 40px 40px 40px 10px;
+            padding: 12px 8px 8px 8px;
+            box-shadow: 0 20px 30px rgba(255, 130, 200, 0.3),
+                        0 0 0 3px white,
+                        0 0 0 6px #fdcbf1;
+            transition: 0.25s ease;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 25px 40px #ffa5d0, 0 0 0 4px white, 0 0 0 9px #b7a9ff;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 30px 30px 20px 5px;
+            display: block;
+            background: linear-gradient(145deg, #ffc0cb, #bae1ff, #c0f0cf);
+            /* in case image missing, show gradient with a heart */
+            padding: 10px;
+            object-fit: cover;
+            aspect-ratio: 1/1.1;
+        }
+
+        /* heart fallback if images don't load — but still cute */
+        .photo-frame img[alt] {
+            font-size: 3rem;
+            color: #ff5e8b;
+            background: #ffe2f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .message-bubble {
+            background: #ffe5f1;
+            padding: 28px 22px;
+            border-radius: 70px 70px 70px 15px;
+            margin: 35px 0 25px;
+            border: 3px dashed #ffa1c5;
+            box-shadow: 0 15px 0 #ffc1d6, 0 25px 30px #ffc8dd;
+        }
+
+        .message-bubble p {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #9b4b6e;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .message-bubble .fortune-message {
+            font-size: 2.8rem;
+            background: linear-gradient(145deg, #d6427d, #9945b2, #4282d6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            margin: 5px 0;
+        }
+
+        .heart-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            font-size: 2.8rem;
+            margin: 30px 0 20px;
+            filter: drop-shadow(0 6px 6px #ffbcd6);
+            flex-wrap: wrap;
+        }
+
+        .heart-row span {
+            animation: heartbeat 1.8s infinite ease-in-out;
+            display: inline-block;
+            transform-origin: center;
+        }
+
+        .heart-row span:nth-child(2) { animation-delay: 0.3s; }
+        .heart-row span:nth-child(3) { animation-delay: 0.6s; }
+        .heart-row span:nth-child(4) { animation-delay: 0.9s; }
+        .heart-row span:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); color: #ff3b6f; }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.2); color: #ffb347; }
+            70% { transform: scale(1); }
+        }
+
+        .colourful-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 40px 0 20px;
+            padding: 10px;
+        }
+
+        .grid-dot {
+            background: linear-gradient(45deg, #ff6b8b, #ffb86b, #a2d6f9, #d9b8ff, #ff99cc);
+            border-radius: 50% 30% 50% 30%;
+            aspect-ratio: 1/1;
+            box-shadow: 0 0 0 3px white, 0 8px 20px #ffafd0;
+            transition: 0.2s;
+        }
+
+        .grid-dot:hover {
+            border-radius: 30% 50% 30% 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe67c, #ff7bb0);
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .btn-special {
+            background: white;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 15px 40px;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #ffdadf, #d6edff, #f9e3b3);
+            color: #bf4080;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #ffa2c2, 0 15px 30px #feb0d9;
+            transition: all 0.1s ease;
+            margin: 20px 0 0;
+            border: 3px solid #ffeef7;
+        }
+
+        .btn-special:active {
+            transform: translateY(8px);
+            box-shadow: 0 5px 0 #ff92b5, 0 15px 25px #feadcf;
+        }
+
+        .btn-special:hover {
+            background: linear-gradient(135deg, #fff0d4, #e2f0ff, #ffe2f0);
+            color: #d43477;
+            box-shadow: 0 8px 0 #ff95bd, 0 20px 35px #ffa6cf;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 1.7rem;
+            background: rgba(255,255,240,0.7);
+            border-radius: 100px;
+            padding: 10px 30px;
+            display: inline-block;
+            color: #923a63;
+            border: 2px solid #ffe4f3;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+        }
+
+        .footer-note span {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #f0f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* fallback for names */
+        .highlight {
+            color: #e83b6f;
+            font-weight: 700;
+            text-shadow: 0 0 5px #ffb9d9;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .subhead { font-size: 1.3rem; }
+            .message-bubble p { font-size: 1.6rem; }
+            .message-bubble .fortune-message { font-size: 2rem; }
+            .photo-gallery { gap: 10px; }
+            .photo-frame { flex: 0 1 140px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>✨ Fortunate ✨</h1>
+        <div class="subhead">my colourful universe · 永远幸运</div>
+
+        <!-- photo gallery – colourful abstract representation (lovely frames) -->
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='28' fill='%23ffb3c6'/%3E%3Ccircle cx='35' cy='35' r='8' fill='%23ffffff'/%3E%3Ccircle cx='65' cy='35' r='8' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='32' r='3' fill='%23442211'/%3E%3Ccircle cx='62' cy='32' r='3' fill='%23442211'/%3E%3Cpath d='M40 52 Q50 65, 60 52' stroke='%23aa4e6b' stroke-width='4' fill='none' stroke-linecap='round' /%3E%3Crect x='44' y='68' width='12' height='20' fill='%23f597b9'/%3E%3C/svg%3E"
+                     alt="fortunate doodle heart">
+            </div>
+            <div class="photo-frame">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe5b4'/%3E%3Cpath d='M30,50 Q50,25 70,50 Q50,80 30,50' fill='%23ff6f91'/%3E%3Ccircle cx='45' cy='42' r='5' fill='white'/%3E%3Ccircle cx='55' cy='42' r='5' fill='white'/%3E%3Ccircle cx='47' cy='40' r='2' fill='black'/%3E%3Ccircle cx='53' cy='40' r='2' fill='black'/%3E%3C/svg%3E"
+                     alt="love you">
+            ">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ffe138'/%3E%3Ctext x='28' y='68' font-size='48' fill='%23d64f7c' font-family='monospace'%3E♥%3C/text%3E%3C/svg%3E"
+                     alt="sunshine heart">
+            </div>
+            <div class="photo-frame">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20,30 L80,30 L70,80 L30,80 Z' fill='%2394c9ff'/%3E%3Ccircle cx='40' cy='50' r='8' fill='%23fdfdfd'/%3E%3Ccircle cx='60' cy='50' r='8' fill='%23fdfdfd'/%3E%3Ccircle cx='43' cy='48' r='3' fill='%23331f1f'/%3E%3Ccircle cx='57' cy='48' r='3' fill='%23331f1f'/%3E%3C/svg%3E"
+                     alt="cute bear">
+            </div>
+        </div>
+
+        <!-- big sweet message -->
+        <div class="message-bubble">
+            <p>💖 for my favourite human 💖</p>
+            <div class="fortune-message">
+                Fortunate, you're magic!
+            </div>
+            <p style="font-size:1.7rem; color:#a65782;">every colour reminds me of you</p>
+        </div>
+
+        <!-- dancing hearts -->
+        <div class="heart-row">
+            <span>❤️</span> <span>🧡</span> <span>💛</span> <span>💚</span> <span>💙</span>
+            <span>💜</span> <span>🤎</span> <span>🖤</span> <span>🤍</span> <span>💗</span>
+        </div>
+
+        <!-- decorative colourful grid -->
+        <div class="colourful-grid">
+            <div class="grid-dot" style="background: #feacac;"></div>
+            <div class="grid-dot" style="background: #feda7a;"></div>
+            <div class="grid-dot" style="background: #b1f9b1;"></div>
+            <div class="grid-dot" style="background: #a4d3ff;"></div>
+            <div class="grid-dot" style="background: #fbc0f0;"></div>
+            <div class="grid-dot" style="background: #ffb3b3;"></div>
+            <div class="grid-dot" style="background: #f8d578;"></div>
+            <div class="grid-dot" style="background: #b0f2b4;"></div>
+            <div class="grid-dot" style="background: #b2d8fa;"></div>
+            <div class="grid-dot" style="background: #fbb0e4;"></div>
+            <div class="grid-dot" style="background: #fea7b7;"></div>
+            <div class="grid-dot" style="background: #f3d074;"></div>
+            <div class="grid-dot" style="background: #b5f0bb;"></div>
+            <div class="grid-dot" style="background: #b5d2ff;"></div>
+            <div class="grid-dot" style="background: #f7b9f0;"></div>
+            <div class="grid-dot" style="background: #ffa0b0;"></div>
+            <div class="grid-dot" style="background: #ffe171;"></div>
+            <div class="grid-dot" style="background: #a6e9b4;"></div>
+            <div class="grid-dot" style="background: #a9c8ff;"></div>
+            <div class="grid-dot" style="background: #ffb0ea;"></div>
+        </div>
+
+        <!-- interactive button that pops up a love note -->
+        <button class="btn-special" id="fortuneBtn">🌟 click for a lucky message 🌟</button>
+
+        <!-- footer with her name again -->
+        <div class="footer-note">
+            <span>F</span>·<span>o</span>·<span>r</span>·<span>t</span>·<span>u</span>·<span>n</span>·<span>a</span>·<span>t</span>·<span>e</span> 
+            = my sunshine
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('fortuneBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const messages = [
+                "💕 Fortunate, you make life a rainbow! 💕",
+                "🍀 you are my lucky charm, always. 🍀",
+                "✨ fortune smiles when you smile ✨",
+                "🌸 being with you is the brightest colour. 🌸",
+                "☀️ Fortunate = my favourite person. forever. ☀️",
+                "💖 did you know? your name means 'lucky' — and i'm the lucky one 💖",
+                "🌺 every colour of the sky whispers your name. 🌺",
+                "🌈 you're the gold at my rainbow's end, Fortunate."
+            ];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            alert(randomMsg);
+        });
+    </script>
+    <!-- no external images – all vector/emojis/gradients, colourful & soft -->
+</body>
+  </html>
