@@ -1,11 +1,11 @@
-He
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Fortunate · rainbow love</title>
+    <title>Kakete</title>
     <style>
+        /* RESET & GLOBAL */
         * {
             margin: 0;
             padding: 0;
@@ -13,351 +13,420 @@ He
         }
 
         body {
-            font-family: 'Quicksand', 'Segoe UI', sans-serif;
-            background: linear-gradient(145deg, #f9e3e3 0%, #ffe9f4 40%, #f0e6ff 100%);
+            background-color: #0f0e0c; /* deep black-brown */
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            animation: bgGlow 12s infinite alternate;
+            color: #e3dac9; /* soft brownish cream */
+            overflow-x: hidden;
+            position: relative;
         }
 
-        @keyframes bgGlow {
-            0% { background: #ffe6f0; }
-            25% { background: #fff2d9; }
-            50% { background: #e0f7fa; }
-            75% { background: #f3e5f5; }
-            100% { background: #ffebee; }
+        /* subtle noise texture (optional) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wMjUiIC8+PC9zdmc+');
+            pointer-events: none;
+            z-index: 300;
+            opacity: 0.4;
+        }
+
+        /* main container */
+        .heart-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* ========== TYPOGRAPHY with organic brown/black palette ========== */
+        h1 {
+            font-size: clamp(2.8rem, 15vw, 5.5rem);
+            font-weight: 400;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #bfa98e; /* warm taupe */
+            text-shadow: 0 0 8px #3a2e24, 2px 3px 0px #1f1b16;
+            margin-bottom: 0.2rem;
+            animation: floatText 4s ease-in-out infinite;
+            font-family: 'Trebuchet MS', 'Poppins', sans-serif;
+            position: relative;
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            letter-spacing: 10px;
+            color: #b68b6b;
+            background: linear-gradient(145deg, #2c241e, #1c1814);
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            border: 1px solid #7a624b;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.8), inset 0 2px 3px rgba(255,215,170,0.1);
+            backdrop-filter: blur(2px);
+            margin-bottom: 3rem;
+            animation: pulseGlow 3.5s infinite alternate;
+        }
+
+        /* animated grid / cards */
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 4rem 0 3rem;
+            perspective: 1200px;
         }
 
         .card {
-            max-width: 900px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 56px;
-            padding: 40px 30px;
-            box-shadow: 0 40px 70px rgba(255, 90, 150, 0.25),
-                        0 0 0 2px rgba(255, 220, 240, 0.6) inset,
-                        0 0 40px rgba(255, 140, 200, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 4rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #ff4d6d, #ffb347, #ffe135, #6b8cff, #c77dff, #ff8cbb);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 5px;
-            letter-spacing: 2px;
-            filter: drop-shadow(0 5px 10px rgba(255, 150, 200, 0.5));
-            animation: rainbowShift 8s infinite linear;
-        }
-
-        @keyframes rainbowShift {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
-        }
-
-        .subhead {
-            font-size: 1.7rem;
-            font-weight: 400;
-            background: linear-gradient(120deg, #ec407a, #f57c00, #fbc02d, #388e3c, #5e35b1, #d81b60);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 30px;
-            text-shadow: 0 2px 10px #ffb3d9;
-        }
-
-        .photo-gallery {
+            background: #1f1b17; /* deep brown-black */
+            width: 200px;
+            height: 280px;
+            border-radius: 40px 12px 40px 12px;
+            border: 1px solid #604d3c;
+            box-shadow: 0 30px 30px -15px #020202, inset 0 -2px 5px #3a2d23;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin: 30px 0 30px;
-        }
-
-        .photo-frame {
-            flex: 0 1 180px;
-            background: rgba(255, 230, 255, 0.6);
-            border-radius: 40px 40px 40px 10px;
-            padding: 12px 8px 8px 8px;
-            box-shadow: 0 20px 30px rgba(255, 130, 200, 0.3),
-                        0 0 0 3px white,
-                        0 0 0 6px #fdcbf1;
-            transition: 0.25s ease;
-        }
-
-        .photo-frame:hover {
-            transform: scale(1.05) rotate(1deg);
-            box-shadow: 0 25px 40px #ffa5d0, 0 0 0 4px white, 0 0 0 9px #b7a9ff;
-        }
-
-        .photo-frame img {
-            width: 100%;
-            height: auto;
-            border-radius: 30px 30px 20px 5px;
-            display: block;
-            background: linear-gradient(145deg, #ffc0cb, #bae1ff, #c0f0cf);
-            /* in case image missing, show gradient with a heart */
-            padding: 10px;
-            object-fit: cover;
-            aspect-ratio: 1/1.1;
-        }
-
-        /* heart fallback if images don't load — but still cute */
-        .photo-frame img[alt] {
-            font-size: 3rem;
-            color: #ff5e8b;
-            background: #ffe2f0;
-            display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            font-weight: bold;
+            justify-content: flex-end;
+            padding: 1.5rem 1rem;
+            position: relative;
+            transition: all 0.2s ease;
+            animation: cardRise 5s infinite alternate;
+            transform-style: preserve-3d;
+            color: #dacbbd;
         }
 
-        .message-bubble {
-            background: #ffe5f1;
-            padding: 28px 22px;
-            border-radius: 70px 70px 70px 15px;
-            margin: 35px 0 25px;
-            border: 3px dashed #ffa1c5;
-            box-shadow: 0 15px 0 #ffc1d6, 0 25px 30px #ffc8dd;
+        /* each card has unique delay & duration */
+        .card:nth-child(1) { animation: cardRise 6s infinite alternate; animation-delay: 0s; background: #1e1713; }
+        .card:nth-child(2) { animation: cardRise 5.4s infinite alternate; animation-delay: 0.7s; background: #2b211c; }
+        .card:nth-child(3) { animation: cardRise 7s infinite alternate; animation-delay: 0.3s; background: #1f1712; }
+        .card:nth-child(4) { animation: cardRise 4.8s infinite alternate; animation-delay: 1s; background: #2a1f19; }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at 30% 40%, #886b51, transparent 70%);
+            opacity: 0.2;
+            pointer-events: none;
         }
 
-        .message-bubble p {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #9b4b6e;
-            margin-bottom: 10px;
-            line-height: 1.3;
-            word-break: break-word;
+        /* floating shapes inside cards */
+        .card i {
+            font-size: 3.5rem;
+            color: #b9926c;
+            filter: drop-shadow(0 4px 4px #2b1f17);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
         }
 
-        .message-bubble .fortune-message {
-            font-size: 2.8rem;
-            background: linear-gradient(145deg, #d6427d, #9945b2, #4282d6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-weight: 800;
-            margin: 5px 0;
+        .card span {
+            font-size: 1.4rem;
+            font-weight: 300;
+            background: rgba(44, 34, 28, 0.7);
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #836b53;
+            backdrop-filter: blur(4px);
+            color: #f0dfcd;
+            letter-spacing: 1px;
         }
 
-        .heart-row {
+        /* main message – love text */
+        .love-message {
+            font-size: 2.2rem;
+            font-weight: 300;
+            padding: 2rem 3rem;
+            background: #221d18; /* dark brown */
+            border-radius: 120px 30px 120px 30px;
+            border: 1px solid #7f6752;
+            box-shadow: 0 20px 30px -10px black, inset 0 0 40px #4b392a40;
+            margin: 3rem 0 2rem;
+            text-align: center;
+            max-width: 700px;
+            transform: rotate(0.5deg);
+            animation: breathe 4s infinite alternate;
+            line-height: 1.5;
+            color: #d8c1ab;
+            position: relative;
+        }
+
+        .love-message strong {
+            color: #e7c8aa;
+            font-weight: 500;
+            text-shadow: 0 0 10px #ae8b6b;
+        }
+
+        /* floating hearts / decorative elements */
+        .floating-hearts {
+            position: relative;
+            width: 100%;
+            height: 180px;
             display: flex;
             justify-content: center;
-            gap: 25px;
-            font-size: 2.8rem;
-            margin: 30px 0 20px;
-            filter: drop-shadow(0 6px 6px #ffbcd6);
-            flex-wrap: wrap;
+            filter: drop-shadow(0 0 10px #493a2d);
         }
 
-        .heart-row span {
-            animation: heartbeat 1.8s infinite ease-in-out;
-            display: inline-block;
+        .heart {
+            position: absolute;
+            font-size: 2.8rem;
+            opacity: 0.6;
+            animation: float 7s infinite;
+            color: #9e7e62; /* brownish heart */
             transform-origin: center;
         }
 
-        .heart-row span:nth-child(2) { animation-delay: 0.3s; }
-        .heart-row span:nth-child(3) { animation-delay: 0.6s; }
-        .heart-row span:nth-child(4) { animation-delay: 0.9s; }
-        .heart-row span:nth-child(5) { animation-delay: 1.2s; }
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 3.2rem; color: #846b53; }
+        .heart:nth-child(2) { left: 30%; animation-delay: 1.2s; font-size: 2rem; color: #5b4a39; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 2.3s; font-size: 4rem; color: #b49474; opacity: 0.4; transform: translateY(-20px); }
+        .heart:nth-child(4) { left: 70%; animation-delay: 0.8s; font-size: 2.5rem; color: #7d5f45; }
+        .heart:nth-child(5) { left: 85%; animation-delay: 1.7s; font-size: 3rem; color: #a77b58; }
+        .heart:nth-child(6) { left: 95%; animation-delay: 2.8s; font-size: 2.2rem; color: #574233; }
 
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            14% { transform: scale(1.3); color: #ff3b6f; }
-            28% { transform: scale(1); }
-            42% { transform: scale(1.2); color: #ffb347; }
-            70% { transform: scale(1); }
+        /* mouse follow 3D layers (brown-black) */
+        .mouse-layer {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 999;
         }
 
-        .colourful-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            margin: 40px 0 20px;
-            padding: 10px;
+        .mouse-layer span {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, #6c4f38 0%, #2f261f 80%, transparent 95%);
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.15;
+            transform: translate(-50%, -50%);
+            transition: all 0.05s ease;
+            mix-blend-mode: soft-light;
         }
 
-        .grid-dot {
-            background: linear-gradient(45deg, #ff6b8b, #ffb86b, #a2d6f9, #d9b8ff, #ff99cc);
-            border-radius: 50% 30% 50% 30%;
-            aspect-ratio: 1/1;
-            box-shadow: 0 0 0 3px white, 0 8px 20px #ffafd0;
+        /* second layer darker */
+        .mouse-layer div {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #1f140e;
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: translate(-50%, -50%);
+            transition: all 0.08s ease;
+            mix-blend-mode: multiply;
+        }
+
+        /* ========== KEYFRAMES ========== */
+        @keyframes floatText {
+            0% { transform: translateY(0px) scale(1); text-shadow: 2px 2px 0 #2c231d, 0 0 15px #5b432f; }
+            50% { transform: translateY(-6px) scale(1.02); text-shadow: 6px 5px 0 #1b1510, 0 0 25px #8e6d4e; }
+            100% { transform: translateY(0px) scale(1); text-shadow: 2px 2px 0 #2c231d, 0 0 15px #5b432f; }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 5px 20px #1d1510, inset 0 2px 4px #574531; border-color: #6c5541; }
+            100% { box-shadow: 0 10px 30px #553e2c, inset 0 4px 8px #aa876b; border-color: #b49473; background: #2e251f; }
+        }
+
+        @keyframes cardRise {
+            0% { transform: translateY(0) rotateX(0deg) scale(1); border-color: #5d4b3a; box-shadow: 0 20px 25px -15px #050505; }
+            50% { transform: translateY(-18px) rotateX(2deg) scale(1.02); border-color: #a58364; box-shadow: 0 35px 30px -12px #0f0b08; }
+            100% { transform: translateY(0) rotateX(0deg) scale(1); border-color: #5d4b3a; }
+        }
+
+        @keyframes breathe {
+            0% { letter-spacing: 2px; background: #241f1a; border-width: 1px; border-color: #705946; box-shadow: 0 20px 30px -15px black; }
+            100% { letter-spacing: 4px; background: #2d2620; border-color: #b69273; box-shadow: 0 30px 40px -10px #221a14; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-40px) rotate(6deg); opacity: 0.8; }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+        }
+
+        /* small extra details */
+        .footnote {
+            color: #7e6b59;
+            margin-top: 2rem;
+            font-size: 1rem;
+            border-top: 1px dashed #7a604b;
+            padding-top: 2rem;
+            width: 60%;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: fadeIn 3s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* interactive hover for cards */
+        .card:hover {
+            animation-play-state: paused;
+            transform: scale(1.1) translateY(-15px);
+            border-color: #be9c7c;
+            box-shadow: 0 40px 40px -10px #34281f;
             transition: 0.2s;
+            background: #2b221d;
         }
 
-        .grid-dot:hover {
-            border-radius: 30% 50% 30% 50%;
-            background: radial-gradient(circle at 30% 30%, #ffe67c, #ff7bb0);
-            transform: scale(1.2) rotate(10deg);
-        }
-
-        .btn-special {
-            background: white;
-            border: none;
-            font-size: 1.5rem;
-            font-weight: 600;
-            padding: 15px 40px;
-            border-radius: 60px;
-            background: linear-gradient(135deg, #ffdadf, #d6edff, #f9e3b3);
-            color: #bf4080;
-            cursor: pointer;
-            box-shadow: 0 8px 0 #ffa2c2, 0 15px 30px #feb0d9;
-            transition: all 0.1s ease;
-            margin: 20px 0 0;
-            border: 3px solid #ffeef7;
-        }
-
-        .btn-special:active {
-            transform: translateY(8px);
-            box-shadow: 0 5px 0 #ff92b5, 0 15px 25px #feadcf;
-        }
-
-        .btn-special:hover {
-            background: linear-gradient(135deg, #fff0d4, #e2f0ff, #ffe2f0);
-            color: #d43477;
-            box-shadow: 0 8px 0 #ff95bd, 0 20px 35px #ffa6cf;
-        }
-
-        .footer-note {
-            margin-top: 30px;
-            font-size: 1.7rem;
-            background: rgba(255,255,240,0.7);
-            border-radius: 100px;
-            padding: 10px 30px;
-            display: inline-block;
-            color: #923a63;
-            border: 2px solid #ffe4f3;
-            backdrop-filter: blur(4px);
-            font-weight: 500;
-        }
-
-        .footer-note span {
-            font-size: 2.2rem;
-            background: linear-gradient(45deg, #ff0080, #ff8c00, #f0f);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        /* fallback for names */
-        .highlight {
-            color: #e83b6f;
-            font-weight: 700;
-            text-shadow: 0 0 5px #ffb9d9;
+        .card:hover i {
+            transform: scale(1.2);
+            color: #cfb09a;
         }
 
         /* responsive */
         @media (max-width: 600px) {
-            h1 { font-size: 3rem; }
-            .subhead { font-size: 1.3rem; }
-            .message-bubble p { font-size: 1.6rem; }
-            .message-bubble .fortune-message { font-size: 2rem; }
-            .photo-gallery { gap: 10px; }
-            .photo-frame { flex: 0 1 140px; }
+            .grid { gap: 1rem; }
+            .card { width: 150px; height: 220px; }
+            .love-message { font-size: 1.4rem; }
+            .sub { letter-spacing: 6px; }
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>✨ Fortunate ✨</h1>
-        <div class="subhead">my colourful universe · 永远幸运</div>
 
-        <!-- photo gallery – colourful abstract representation (lovely frames) -->
-        <div class="photo-gallery">
-            <div class="photo-frame">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='28' fill='%23ffb3c6'/%3E%3Ccircle cx='35' cy='35' r='8' fill='%23ffffff'/%3E%3Ccircle cx='65' cy='35' r='8' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='32' r='3' fill='%23442211'/%3E%3Ccircle cx='62' cy='32' r='3' fill='%23442211'/%3E%3Cpath d='M40 52 Q50 65, 60 52' stroke='%23aa4e6b' stroke-width='4' fill='none' stroke-linecap='round' /%3E%3Crect x='44' y='68' width='12' height='20' fill='%23f597b9'/%3E%3C/svg%3E"
-                     alt="fortunate doodle heart">
+    <!-- mouse layers (brown/black moving gradient) -->
+    <div class="mouse-layer" id="mouseLayer">
+        <span id="light"></span>
+        <div id="dark"></div>
+    </div>
+
+    <div class="heart-wrap">
+        <!-- main headline -->
+        <h1>KAKETE</h1>
+        <div class="sub">BLACK & BROWN</div>
+
+        <!-- advanced animated cards (many brown & black tones) -->
+        <div class="grid">
+            <div class="card">
+                <i>🖤</i>
+                <span>deep</span>
             </div>
-            <div class="photo-frame">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe5b4'/%3E%3Cpath d='M30,50 Q50,25 70,50 Q50,80 30,50' fill='%23ff6f91'/%3E%3Ccircle cx='45' cy='42' r='5' fill='white'/%3E%3Ccircle cx='55' cy='42' r='5' fill='white'/%3E%3Ccircle cx='47' cy='40' r='2' fill='black'/%3E%3Ccircle cx='53' cy='40' r='2' fill='black'/%3E%3C/svg%3E"
-                     alt="love you">
-            ">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ffe138'/%3E%3Ctext x='28' y='68' font-size='48' fill='%23d64f7c' font-family='monospace'%3E♥%3C/text%3E%3C/svg%3E"
-                     alt="sunshine heart">
+            <div class="card">
+                <i>🤎</i>
+                <span>earth</span>
             </div>
-            <div class="photo-frame">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20,30 L80,30 L70,80 L30,80 Z' fill='%2394c9ff'/%3E%3Ccircle cx='40' cy='50' r='8' fill='%23fdfdfd'/%3E%3Ccircle cx='60' cy='50' r='8' fill='%23fdfdfd'/%3E%3Ccircle cx='43' cy='48' r='3' fill='%23331f1f'/%3E%3Ccircle cx='57' cy='48' r='3' fill='%23331f1f'/%3E%3C/svg%3E"
-                     alt="cute bear">
+            <div class="card">
+                <i>✨</i>
+                <span>glow</span>
+            </div>
+            <div class="card">
+                <i>🌰</i>
+                <span>mocha</span>
             </div>
         </div>
 
-        <!-- big sweet message -->
-        <div class="message-bubble">
-            <p>💖 for my favourite human 💖</p>
-            <div class="fortune-message">
-                Fortunate, you're magic!
-            </div>
-            <p style="font-size:1.7rem; color:#a65782;">every colour reminds me of you</p>
+        <!-- main message with rich animation -->
+        <div class="love-message">
+            <strong>for my love</strong><br>
+            <span style="font-size: 0.9em; color: #d3b69b;">endless shades of brown & black</span>
+            <div style="font-size: 1.8rem; margin-top: 0.5rem;">🕯️🤎🕯️</div>
         </div>
 
-        <!-- dancing hearts -->
-        <div class="heart-row">
-            <span>❤️</span> <span>🧡</span> <span>💛</span> <span>💚</span> <span>💙</span>
-            <span>💜</span> <span>🤎</span> <span>🖤</span> <span>🤍</span> <span>💗</span>
+        <!-- floating hearts (brown tones) -->
+        <div class="floating-hearts">
+            <div class="heart">🤎</div>
+            <div class="heart">🖤</div>
+            <div class="heart">🤎</div>
+            <div class="heart">🖤</div>
+            <div class="heart">🤎</div>
+            <div class="heart">🖤</div>
         </div>
 
-        <!-- decorative colourful grid -->
-        <div class="colourful-grid">
-            <div class="grid-dot" style="background: #feacac;"></div>
-            <div class="grid-dot" style="background: #feda7a;"></div>
-            <div class="grid-dot" style="background: #b1f9b1;"></div>
-            <div class="grid-dot" style="background: #a4d3ff;"></div>
-            <div class="grid-dot" style="background: #fbc0f0;"></div>
-            <div class="grid-dot" style="background: #ffb3b3;"></div>
-            <div class="grid-dot" style="background: #f8d578;"></div>
-            <div class="grid-dot" style="background: #b0f2b4;"></div>
-            <div class="grid-dot" style="background: #b2d8fa;"></div>
-            <div class="grid-dot" style="background: #fbb0e4;"></div>
-            <div class="grid-dot" style="background: #fea7b7;"></div>
-            <div class="grid-dot" style="background: #f3d074;"></div>
-            <div class="grid-dot" style="background: #b5f0bb;"></div>
-            <div class="grid-dot" style="background: #b5d2ff;"></div>
-            <div class="grid-dot" style="background: #f7b9f0;"></div>
-            <div class="grid-dot" style="background: #ffa0b0;"></div>
-            <div class="grid-dot" style="background: #ffe171;"></div>
-            <div class="grid-dot" style="background: #a6e9b4;"></div>
-            <div class="grid-dot" style="background: #a9c8ff;"></div>
-            <div class="grid-dot" style="background: #ffb0ea;"></div>
-        </div>
-
-        <!-- interactive button that pops up a love note -->
-        <button class="btn-special" id="fortuneBtn">🌟 click for a lucky message 🌟</button>
-
-        <!-- footer with her name again -->
-        <div class="footer-note">
-            <span>F</span>·<span>o</span>·<span>r</span>·<span>t</span>·<span>u</span>·<span>n</span>·<span>a</span>·<span>t</span>·<span>e</span> 
-            = my sunshine
+        <div class="footnote">
+            with every beat · brown · black · infinite
         </div>
     </div>
 
     <script>
-        document.getElementById('fortuneBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            const messages = [
-                "💕 Fortunate, you make life a rainbow! 💕",
-                "🍀 you are my lucky charm, always. 🍀",
-                "✨ fortune smiles when you smile ✨",
-                "🌸 being with you is the brightest colour. 🌸",
-                "☀️ Fortunate = my favourite person. forever. ☀️",
-                "💖 did you know? your name means 'lucky' — and i'm the lucky one 💖",
-                "🌺 every colour of the sky whispers your name. 🌺",
-                "🌈 you're the gold at my rainbow's end, Fortunate."
-            ];
-            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
-            alert(randomMsg);
-        });
+        (function() {
+            // Mouse-follow advanced blur layers (brown / black)
+            const light = document.getElementById('light');
+            const dark = document.getElementById('dark');
+            const layer = document.getElementById('mouseLayer');
+
+            if (light && dark) {
+                window.addEventListener('mousemove', (e) => {
+                    const x = e.clientX;
+                    const y = e.clientY;
+
+                    // light (brownish) moves faster – sense of depth
+                    light.style.left = x + 'px';
+                    light.style.top = y + 'px';
+                    
+                    // dark (black shadow) follows with slight delay using transition, 
+                    // but we also update instantly for lag-free effect, 
+                    // we can add offset for more "advanced" feel
+                    dark.style.left = (x + 25) + 'px'; 
+                    dark.style.top = (y + 10) + 'px';
+                });
+            }
+
+            // additional parallax for cards? optional: tiny rotation based on mouse
+            const cards = document.querySelectorAll('.card');
+            const container = document.querySelector('.heart-wrap');
+
+            if (cards.length) {
+                window.addEventListener('mousemove', (e) => {
+                    const mouseX = e.clientX / window.innerWidth - 0.5;
+                    const mouseY = e.clientY / window.innerHeight - 0.5;
+
+                    cards.forEach((card, index) => {
+                        const depth = 10 + (index * 4); // different reaction
+                        const rotY = mouseX * depth;
+                        const rotX = mouseY * depth * 0.7;
+                        // subtle 3D tilt, but we keep animation running – blend
+                        card.style.transform = `perspective(800px) rotateY(${rotY}deg) rotateX(${-rotX}deg) translateY(${mouseY * 5}px)`;
+                        card.style.transition = `transform 0.15s ease-out`;
+                    });
+                });
+
+                // reset on leave window
+                window.addEventListener('mouseleave', () => {
+                    cards.forEach(card => {
+                        card.style.transform = '';
+                    });
+                });
+            }
+
+            // add random subtle twinkling to hearts (brown colors)
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach((heart, idx) => {
+                setInterval(() => {
+                    if (Math.random() > 0.7) {
+                        heart.style.transform = `scale(${1 + Math.random() * 0.4}) rotate(${Math.random() * 10 - 5}deg)`;
+                        heart.style.transition = 'transform 0.2s';
+                        setTimeout(() => {
+                            heart.style.transform = '';
+                        }, 200);
+                    }
+                }, 800 + idx * 300);
+            });
+        })();
     </script>
-    <!-- no external images – all vector/emojis/gradients, colourful & soft -->
+
+    <!-- additional style for more browns (static but rich) -->
+    <div style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index: -1; background: radial-gradient(ellipse at 40% 50%, #3a2d24, #0d0b09 80%);"></div>
+    <!-- fixed deep gradient background (brown-black) -->
 </body>
-  </html>
+    </html>
